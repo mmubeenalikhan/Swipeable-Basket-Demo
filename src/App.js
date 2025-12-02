@@ -34,9 +34,10 @@ export default function App() {
     setDeleteDialog({ open: true, product });
   };
 
-  const handleConfirmDelete = () => {
-    if (deleteDialog.product) {
-      setBasket(basket.filter(item => item.id !== deleteDialog.product.id));
+  const handleConfirmDelete = (product) => {
+    const productToDelete = deleteDialog.product || product
+    if (productToDelete) {
+      setBasket(basket.filter(item => item.id !== productToDelete.id));
       toastHelpers.productDeleted();
       setDeleteDialog({ open: false, product: null });
     }
@@ -62,6 +63,7 @@ export default function App() {
             products={basket}
             onDeleteRequest={handleDeleteRequest}
             onEditRequest={handleEditRequest}
+            handleConfirmDelete={handleConfirmDelete}
           />
         )}
       </Container>

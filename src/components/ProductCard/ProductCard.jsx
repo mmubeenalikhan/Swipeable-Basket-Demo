@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   Card,
   CardContent,
@@ -10,10 +10,20 @@ import { Delete } from '@mui/icons-material';
 import { useSwipeHandler } from '../../hooks/useSwipeHandler';
 import { productCardStyles } from './ProductCard.styles';
 
-export const ProductCard = ({ product, onDelete, onEdit }) => {
+export const ProductCard = ({ product, onDelete, onEdit, handleConfirmDelete }) => {
+
+  const [swippedProductDetails, setSwippedProductDetails] = useState({isRightSwipped: false, productId: null})
+
   const { handlers, swipeOffset, isSwiping } = useSwipeHandler(
-    () => onDelete(product),
-    () => onEdit(product)
+    () => handleConfirmDelete(product), //if you want to show confirm modal first, call onDelete instead.
+    () => {
+      if(swippedProductDetails.isRightSwipped){
+        setSwippedProductDetails({isRightSwipped: false, productId: null})
+      } else {
+        setSwippedProductDetails({isRightSwipped: true, productId: product.id})
+      }
+      onEdit(product)
+    }
   );
 
   return (
@@ -30,7 +40,8 @@ export const ProductCard = ({ product, onDelete, onEdit }) => {
 
       <Card
         {...handlers}
-        sx={productCardStyles.card(swipeOffset, isSwiping)}
+        sx={productCardStyles.card(swipeOffset, isSwiping, swippedProductDetails.isRightSwipped)}
+        
       >
         <CardMedia
           component="img"
