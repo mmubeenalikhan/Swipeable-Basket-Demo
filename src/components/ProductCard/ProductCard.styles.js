@@ -37,6 +37,7 @@ export const productCardStyles = {
   },
   
   card: (swipeOffset, isSwiping) => ({
+    padding: '5px',
     position: 'relative',
     display: 'flex',
     transform: `translateX(${swipeOffset}px)`,
@@ -45,6 +46,7 @@ export const productCardStyles = {
     zIndex: 1,
     backgroundColor: theme.colors.white,
     cursor: 'grab',
+    gap: '10px',
     '&:active': {
       cursor: 'grabbing',
     },
@@ -59,17 +61,18 @@ export const productCardStyles = {
   
   content: {
     flex: 1,
-    padding: theme.spacing.sm,
+    padding: 'unset !important',
   },
   
   title: {
+    margin: 'unset !important'
   },
   
   description: {
+    margin: 'unset !important'
   },
   
   price: {
-    marginTop: theme.spacing.xs,
   },
   
   editText: {
