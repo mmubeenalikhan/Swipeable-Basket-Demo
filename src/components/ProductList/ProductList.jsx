@@ -3,7 +3,7 @@ import { Typography, Box } from '@mui/material';
 import { ProductCard } from '../ProductCard/ProductCard';
 import { productListStyles } from './ProductList.styles';
 
-export const ProductList = ({ products, onDeleteRequest, onEditRequest }) => {
+export const ProductList = ({ products, onDeleteRequest, onEditRequest, handleConfirmDelete }) => {
   return (
     <Box>
       <Typography 
@@ -20,6 +20,7 @@ export const ProductList = ({ products, onDeleteRequest, onEditRequest }) => {
           product={product}
           onDelete={onDeleteRequest}
           onEdit={onEditRequest}
+          handleConfirmDelete={handleConfirmDelete}
         />
       ))}
     </Box>

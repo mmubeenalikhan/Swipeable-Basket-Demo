@@ -36,7 +36,7 @@ export const theme = {
   },
   
   card: {
-    imageWidth: 120,
-    imageHeight: 120,
+    imageWidth: 85,
+    imageHeight: 85,
   }
 };

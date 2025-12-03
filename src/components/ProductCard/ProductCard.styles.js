@@ -20,6 +20,7 @@ export const productCardStyles = {
     justifyContent: 'center',
     color: theme.colors.white,
     zIndex: 0,
+    borderRadius: '0px 0px 0px 14px'
   },
   
   editBackground: {
@@ -34,9 +35,11 @@ export const productCardStyles = {
     justifyContent: 'center',
     color: theme.colors.white,
     zIndex: 0,
+    borderRadius: '0px 0px 0px 14px'
   },
   
-  card: (swipeOffset, isSwiping) => ({
+  card: (swipeOffset, isSwiping, isRightSwipped) => ({
+    padding: '5px',
     position: 'relative',
     display: 'flex',
     transform: `translateX(${swipeOffset}px)`,
@@ -45,6 +48,8 @@ export const productCardStyles = {
     zIndex: 1,
     backgroundColor: theme.colors.white,
     cursor: 'grab',
+    gap: '10px',
+    border: isRightSwipped ? '2px solid red': '',
     '&:active': {
       cursor: 'grabbing',
     },
@@ -59,17 +64,18 @@ export const productCardStyles = {
   
   content: {
     flex: 1,
-    padding: theme.spacing.sm,
+    padding: 'unset !important',
   },
   
   title: {
+    margin: 'unset !important'
   },
   
   description: {
+    margin: 'unset !important'
   },
   
   price: {
-    marginTop: theme.spacing.xs,
   },
   
   editText: {
